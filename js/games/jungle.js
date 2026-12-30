@@ -165,7 +165,7 @@
       }
       function mark(k, x, y) {
         var label = k === 'denR' ? '兽洞' : (k === 'denB' ? '兽洞' : (k === 'trap' ? '陷阱' : ''));
-        return label ? '<span style="position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;font-size:.55em;color:#7a6a4f;pointer-events:none;">' + label + '</span>' : '';
+        return label ? '<span style="position:absolute;top:0;right:0;bottom:0;left:0;inset:0;display:flex;align-items:flex-start;justify-content:center;font-size:.55em;color:#7a6a4f;pointer-events:none;">' + label + '</span>' : '';
       }
 
       function endGame(win, msg) {
@@ -189,7 +189,7 @@
 
       function draw() {
         var cell = '58px';
-        var html = '<div style="position:relative;display:grid;grid-template-columns:repeat(' + W + ',' + cell + ');grid-auto-rows:' + cell + ';border:2px solid #6b5b3e;border-radius:8px;overflow:hidden;margin:0 auto;width:fit-content;">';
+        var html = '<div class="kb-grid" style="position:relative;display:grid;grid-template-columns:repeat(' + W + ',' + cell + ');grid-auto-rows:' + cell + ';border:2px solid #6b5b3e;border-radius:8px;overflow:hidden;margin:0 auto;width:' + (W * 58) + 'px;max-width:100%;">';
         for (var y = 0; y < H; y++) {
           for (var x = 0; x < W; x++) {
             var key = x + ',' + y;

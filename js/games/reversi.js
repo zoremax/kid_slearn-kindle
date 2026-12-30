@@ -105,9 +105,10 @@
       }
 
       function draw() {
-        var cell = Math.floor(500 / N) + 'px';
+        var cellNum = Math.floor(500 / N);
+        var cell = cellNum + 'px';
         var moves = over ? [] : legalMoves(bd, 'B');
-        var html = '<div style="display:grid;grid-template-columns:repeat(' + N + ',' + cell + ');background:#2e7d4f;border:2px solid #1b5e3a;border-radius:8px;overflow:hidden;margin:0 auto;width:fit-content;">';
+        var html = '<div class="kb-grid" style="display:grid;grid-template-columns:repeat(' + N + ',' + cell + ');background:#2e7d4f;border:2px solid #1b5e3a;border-radius:8px;overflow:hidden;margin:0 auto;width:' + (N * cellNum) + 'px;max-width:100%;">';
         for (var i = 0; i < N * N; i++) {
           var can = moves.indexOf(i) >= 0;
           html += '<button type="button" data-act="go" data-arg="' + i + '" style="width:' + cell + ';height:' + cell

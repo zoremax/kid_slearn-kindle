@@ -77,7 +77,7 @@
 
       function draw() {
         var html = '<div class="prompt">' + instruction + '</div>'
-          + '<div class="board" style="grid-template-columns:repeat(' + cfg.size + ',1fr);">';
+          + '<div class="board board-size-' + cfg.size + '" style="grid-template-columns:repeat(' + cfg.size + ',1fr);">';
         cells.forEach(function (item, i) {
           html += '<button type="button" class="board-cell" data-act="dig" data-arg="' + i + '">'
             + P.Art.get(item.key) + '</button>';

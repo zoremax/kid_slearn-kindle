@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Kindle 内置浏览器：锁定 600px 布局视口与缩放，杜绝反复自动放大缩小 -->
+  <script>
+    (function () {
+      var ua = navigator.userAgent || '';
+      if (/Kindle\//i.test(ua) && !/Silk\//i.test(ua)) {
+        var ms = document.getElementsByTagName('meta');
+        for (var i = 0; i < ms.length; i++) {
+          if (ms[i].getAttribute('name') === 'viewport') {
+            ms[i].setAttribute('content', 'width=600, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no');
+            break;
+          }
+        }
+      }
+    })();
+  </script>
   <meta name="theme-color" content="#ffffff">
   <title>纸芽小乐园</title>
   <link rel="stylesheet" href="assets/style.css">

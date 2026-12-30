@@ -108,8 +108,9 @@
       }
 
       function draw() {
-        var cell = Math.floor(470 / N) + 'px';
-        var html = '<div style="display:grid;grid-template-columns:repeat(' + N + ',' + cell + ');gap:0;background:#e9dfc8;border:2px solid #555;border-radius:8px;overflow:hidden;margin:0 auto;width:fit-content;">';
+        var cellNum = Math.floor(470 / N);
+        var cell = cellNum + 'px';
+        var html = '<div class="kb-grid" style="display:grid;grid-template-columns:repeat(' + N + ',' + cell + ');gap:0;background:#e9dfc8;border:2px solid #555;border-radius:8px;overflow:hidden;margin:0 auto;width:' + (N * cellNum) + 'px;max-width:100%;">';
         for (var i = 0; i < N * N; i++) {
           var x = i % N, y = Math.floor(i / N);
           var gridLine = (x === 0 ? '' : '') ;
