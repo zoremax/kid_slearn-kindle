@@ -25,14 +25,24 @@
   }
 
   function applySettings() {
-    var S = P.Store;
-    document.body.classList.toggle('eink', !!S.setting('eink'));
-    document.body.classList.toggle('big-text', !!S.setting('bigText'));
+    var S = P.Store, cl = document.body.classList;
+    if (S.setting('eink')) { cl.add('eink'); } else { cl.remove('eink'); }
+    if (S.setting('bigText')) { cl.add('big-text'); } else { cl.remove('big-text'); }
+  }
+
+  /* 不依赖 Element.closest：Kindle 等老浏览器逐层向上找 data-act */
+  function findAct(el, root) {
+    while (el && el.nodeType === 1) {
+      if (el.getAttribute && el.getAttribute('data-act') !== null) { return el; }
+      if (el === root) { break; }
+      el = el.parentNode;
+    }
+    return null;
   }
 
   function bind(root, handler) {
     root.addEventListener('click', function (e) {
-      var el = e.target.closest('[data-act]');
+      var el = findAct(e.target, root);
       if (!el || !root.contains(el)) { return; }
       handler(el.getAttribute('data-act'), el.getAttribute('data-arg'), el, e);
     });

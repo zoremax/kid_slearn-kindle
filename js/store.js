@@ -33,14 +33,23 @@
 
   var data = blank();
 
+  /* 不依赖 Object.assign（Kindle 老浏览器无 ES6） */
+  function merge(target, src) {
+    if (!src || typeof src !== 'object') { return target; }
+    for (var k in src) {
+      if (Object.prototype.hasOwnProperty.call(src, k)) { target[k] = src[k]; }
+    }
+    return target;
+  }
+
   function load() {
     try {
       var raw = localStorage.getItem(P.CONFIG.STORAGE_KEY);
       if (raw) {
         var parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
-          data = Object.assign(blank(), parsed);
-          data.settings = Object.assign(blank().settings, parsed.settings || {});
+          data = merge(blank(), parsed);
+          data.settings = merge(blank().settings, parsed.settings || {});
           data.cleared = data.cleared || {};
         }
       }

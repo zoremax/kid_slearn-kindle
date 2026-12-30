@@ -210,7 +210,7 @@
   }
   function closeModal() {
     var m = document.querySelector('.modal-mask');
-    if (m) { m.remove(); }
+    if (m && m.parentNode) { m.parentNode.removeChild(m); }
   }
 
   U.bind(root, function (act, arg) {
