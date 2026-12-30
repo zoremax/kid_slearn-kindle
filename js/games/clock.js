@@ -14,8 +14,11 @@
     }
     var hourDeg = (hour % 12) * 30 + minute * 0.5;
     var minDeg = minute * 6;
-    html += '<div class="clock-hand clock-hour" style="transform:rotate(' + hourDeg + 'deg)"></div>';
-    html += '<div class="clock-hand clock-minute" style="transform:rotate(' + minDeg + 'deg)"></div>';
+    /* Kindle 老 WebKit 只认 -webkit-transform，两根指针必须双写旋转角度 */
+    var hRot = '-webkit-transform:rotate(' + hourDeg + 'deg);-webkit-transform-origin:50% 100%;transform:rotate(' + hourDeg + 'deg);transform-origin:50% 100%;';
+    var mRot = '-webkit-transform:rotate(' + minDeg + 'deg);-webkit-transform-origin:50% 100%;transform:rotate(' + minDeg + 'deg);transform-origin:50% 100%;';
+    html += '<div class="clock-hand clock-hour" style="' + hRot + '"></div>';
+    html += '<div class="clock-hand clock-minute" style="' + mRot + '"></div>';
     return html + '<div class="clock-dot"></div></div>';
   }
 

@@ -169,6 +169,33 @@ function rowsOf(items) {
       await page.waitForTimeout(80);
     }
 
+    /* 认时钟：核对老内核下 -webkit-transform 指针角度与选项时间一致 */
+    await page.evaluate(function () {
+      document.querySelector('[data-act="levels"][data-arg="clock"]').click();
+      document.querySelector('[data-act="play-level"]').click();
+    });
+    await page.waitForTimeout(80);
+    var ck = await page.evaluate(function () {
+      var h = document.querySelector('.clock-hour'), m = document.querySelector('.clock-minute');
+      var hs = h ? h.getAttribute('style') : '', ms = m ? m.getAttribute('style') : '';
+      var hd = parseFloat((hs.match(/-webkit-transform:rotate\(([-\d.]+)deg\)/) || [])[1]);
+      var md = parseFloat((ms.match(/-webkit-transform:rotate\(([-\d.]+)deg\)/) || [])[1]);
+      var opts = Array.prototype.slice.call(document.querySelectorAll('.choice')).map(function (e) { return e.textContent.trim(); });
+      return { hourDeg: hd, minDeg: md, opts: opts };
+    });
+    var clockOk = ck.opts.some(function (v) {
+      var p = v.split(':'), hh = parseInt(p[0], 10), mm = parseInt(p[1], 10);
+      return Math.abs(ck.hourDeg - ((hh % 12) * 30 + mm * 0.5)) < 0.01 &&
+             Math.abs(ck.minDeg - mm * 6) < 0.01;
+    });
+    console.log('认时钟指针角度与选项一致（老内核）:', clockOk ? '是' : ('否 ' + JSON.stringify(ck)));
+    await page.evaluate(function () {
+      var b = document.querySelector('[data-act="back-levels"]'); if (b) b.click();
+      var h = document.querySelector('[data-act="back-home"]'); if (h) h.click();
+      var a = document.querySelector('[data-act="go-all"]'); if (a) a.click();
+    });
+    await page.waitForTimeout(80);
+
     /* 遍历全部 32 款游戏，核对老内核下无脚本错误与横向溢出 */
     var ids = await page.evaluate(function () {
       return Array.prototype.slice.call(document.querySelectorAll('.lobby > .card')).map(function (e) {
