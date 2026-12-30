@@ -64,7 +64,7 @@ function rowsOf(items) {
 (async function () {
   var html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   var css = fs.readFileSync(path.join(ROOT, 'assets/style.css'), 'utf8');
-  var testHtml = html.replace('<link rel="stylesheet" href="assets/style.css">',
+  var testHtml = html.replace(/<link rel="stylesheet" href="assets\/style\.css[^"]*">/,
     '<style>\n' + legacyCss(css) + '\n</style>');
   var tmp = path.join(ROOT, '_kindle_test.html');
   fs.writeFileSync(tmp, testHtml, 'utf8');
